@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dibujos Raros</title>
+<style>
+:root{
+  --bg:#c9b7ff; --ink:#111; --muted:rgba(0,0,0,.62);
+  --blue:#3187ff; --green:#05b773; --pink:#f59bd7; --yellow:#ffdd3f; --purple:#8f5cff;
+  --shadow:0 20px 40px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box} body{margin:0;font-family:Arial Black,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;justify-content:center} 
+.app{width:min(460px,100%);min-height:100vh;padding:22px 18px 26px;display:flex;flex-direction:column;gap:16px}
+.header{display:flex;align-items:center;justify-content:space-between;margin-top:4px}.brand{font-size:26px;font-weight:900;letter-spacing:-1.4px}.brand sup{font-size:11px}.menu{width:50px;height:50px;border-radius:50%;background:#ff4b22;display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.08)}.dots{display:grid;grid-template-columns:repeat(2,7px);gap:5px}.dots span{width:7px;height:7px;border-radius:50%;background:#fff}
+.hero{background:#ff4b22;border-radius:30px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;min-height:188px}.blob{position:absolute;right:-30px;top:-25px;width:190px;height:160px;background:#ffde3d;border-radius:46% 54% 52% 48%;opacity:.92}.face{position:absolute;top:24px;left:24px;font-size:58px;line-height:1;letter-spacing:-10px}.hero h1{position:relative;margin:92px 0 0;color:#fff;font-size:44px;line-height:.9;letter-spacing:-2.8px;text-transform:uppercase}.subtitle{position:relative;margin:10px 0 0;color:#fff;font-family:Arial,sans-serif;font-weight:900;font-size:16px}
+button{border:0;border-radius:18px;padding:17px 24px;background:#111;color:#fff;font-size:18px;font-weight:900;font-family:Arial Black,Arial,sans-serif;box-shadow:0 8px 0 rgba(0,0,0,.18);cursor:pointer}button:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.grid{display:grid;gap:12px}.card{border-radius:18px;padding:16px;min-height:112px;box-shadow:0 10px 0 rgba(0,0,0,.10);border:3px solid rgba(0,0,0,.12);position:relative;overflow:hidden;transition:transform .18s}.card.shuffling{animation:shake .42s ease}.card::after{content:"";position:absolute;right:-18px;top:-16px;width:82px;height:82px;border-radius:50%;background:rgba(255,255,255,.22)}.label{font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;opacity:.74}.value{font-size:26px;line-height:1.02;font-weight:900;letter-spacing:-1px}.personaje{background:var(--blue)}.situacion{background:var(--green)}.lugar{background:var(--pink)}.utileria{background:var(--yellow)}.reto{background:var(--purple);color:#fff}.reto .label{opacity:.86}
+.footer{text-align:center;margin-top:auto;font-family:Arial,sans-serif;font-weight:800;color:rgba(0,0,0,.62);font-size:13px}.footer strong{color:#111}
+@keyframes shake{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-2deg) scale(.99)}50%{transform:rotate(2deg) scale(1.01)}75%{transform:rotate(-1deg) scale(1)}}
+@media(min-width:520px){.app{padding-top:32px}.grid{grid-template-columns:1fr 1fr}.lugar{grid-column:span 2}.reto{grid-column:span 2}.hero h1{font-size:52px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="header"><div class="brand">Dibujos Raros<sup>®</sup></div><div class="menu"><div class="dots"><span></span><span></span><span></span><span></span></div></div></header>
+  <section class="hero"><div class="blob"></div><div class="face">◕◕</div><h1>¿Qué<br>vas a<br>dibujar?</h1><p class="subtitle">Revuelve 5 cartas y empieza.</p></section>
+  <button id="shuffle">REVOLVER</button>
+  <section class="grid">
+    <article class="card personaje"><div class="label">Personaje</div><div class="value" id="personaje">—</div></article>
+    <article class="card situacion"><div class="label">Situación</div><div class="value" id="situacion">—</div></article>
+    <article class="card lugar"><div class="label">Lugar</div><div class="value" id="lugar">—</div></article>
+    <article class="card utileria"><div class="label">Utilería</div><div class="value" id="utileria">—</div></article>
+    <article class="card reto"><div class="label">Reto creativo</div><div class="value" id="reto">—</div></article>
+  </section>
+  <footer class="footer">Un proyecto de <strong>El Mija</strong></footer>
+</main>
+<script>
+const mazos={
+personaje:["Astronauta","Pirata","Chef","Robot","Fantasma","Bruja","Mago","Detective","Payaso","Samurái","Ninja","Caballero","Dragón","Sirena","Vampiro","Hombre lobo","Zombi","Alien","Dinosaurio","Explorador","Vaquero","Bailarina","Cantante","Guitarrista","Baterista","Pintor","Escultor","Fotógrafo","Científico","Inventor","Bombero","Policía","Doctor","Enfermera","Maestro","Estudiante","Jardinero","Mecánico","Carpintero","Panadero","Cartero","Taxista","Piloto","Marinero","Pescador","Luchador","Boxeador","Futbolista","Patinador","Ciclista","Skater","Rey","Reina","Princesa","Bufón","Monje","Vikingo","Gladiador","Momia","Esqueleto","Hada","Duende","Gnomo","Troll","Ogro","Conejo","Gato","Perro","Cuervo","Mapache"],
+situacion:["Corriendo","Saltando","Escalando","Nadando","Volando","Cayendo","Durmiendo","Comiendo","Cocinando","Cantando","Bailando","Robando","Escondiéndose","Buscando","Cargando","Empujando","Jalando","Construyendo","Rompiendo","Pintando","Dibujando","Fotografiando","Leyendo","Escribiendo","Conduciendo","Navegando","Patinando","Rodando","Excavando","Barriendo","Lavando","Reparando","Cortando","Pegando","Lanzando","Atrapando","Persiguiendo","Huyendo","Esperando","Vigilando","Comprando","Vendiendo","Jugando","Entrenando","Peleando","Abrazando","Señalando","Aplaudiendo","Gritando","Susurrando","Llorando","Riendo","Temblando","Flotando","Despertando","Soñando","Tropezando","Resbalando","Balanceándose","Colgando","Trepar","Gateando","Marchando","Remando","Buceando","Aterrizando","Despegando","Guardando","Abriendo","Cerrando"],
+lugar:["Biblioteca infinita","Ciudad flotante","Supermercado abandonado","Bosque luminoso","Estación espacial","Desierto de cristal","Fábrica de juguetes","Metro inundado","Castillo en las nubes","Mercado nocturno","Museo submarino","Tren infinito","Cueva brillante","Azotea lluviosa","Cocina gigante","Circo vacío","Playa lunar","Jardín secreto","Laboratorio antiguo","Callejón neón","Teatro abandonado","Tienda mágica","Montaña hueca","Isla pequeña","Casa torcida","Escuela embrujada","Parque de diversiones","Templo perdido","Puerto con niebla","Hotel diminuto","Planeta rojo","Torre de reloj","Laberinto vegetal","Cementerio colorido","Cancha vacía","Estadio miniatura","Taller mecánico","Pueblo bajo el agua","Nube sólida","Pantano violeta","Puente colgante","Carretera infinita","Cine viejo","Restaurante espacial","Estudio de fotografía","Baño público","Elevador enorme","Mercado de pulgas","Bosque de hongos","Túnel de luz","Bodega secreta","Hospital de robots","Zoológico nocturno","Acuario gigante","Galería de arte","Volcán dormido","Granero rojo","Relojería antigua","Panadería vacía","Lavandería futurista","Sala de espera","Banco de niebla","Casa de muñecas","Deshuesadero","Cafetería silenciosa","Estación de tren","Suburbio surreal","Muelle roto","Oficina infinita","Tienda de disfraces"],
+utileria:["Paraguas","Globo","Mochila","Linterna","Televisión","Piano","Espada","Escalera","Llave","Cámara","Martillo","Taza","Bicicleta","Lámpara","Teléfono","Radio","Silla","Mesa","Libro","Cuaderno","Lápiz","Brocha","Sombrero","Máscara","Botella","Reloj","Mapa","Brújula","Maleta","Cuerda","Candado","Espejo","Caja","Pelota","Patineta","Bastón","Guitarra","Tambor","Micrófono","Planta","Maceta","Vela","Tenedor","Cuchara","Sartén","Casco","Lentes","Zapato","Guante","Bufanda","Capa","Bandera","Cometa","Anillo","Collar","Moneda","Billete","Ticket","Cuchillo","Escudo","Red","Jaula","Cepillo","Peine","Juguete","Muñeco","Robotito","Foco","Bocina","Audífonos"],
+reto:["Solo tres colores","Sin color","Solo líneas rectas","Solo círculos","Sin contornos","Vista cenital","Contrapicado extremo","Perspectiva de pez","Todo en sombras","Luz desde abajo","Formas geométricas","Proporciones exageradas","Composición triangular","Composición circular","Simetría perfecta","Asimetría total","Muy minimalista","Muy detallado","Estilo cómic","Estilo cartel","Estilo recorte de papel","Estilo acuarela","Estilo tinta","Estilo pixel art","Estilo garabato","Una sola línea","Solo siluetas","Fondo vacío","Fondo muy cargado","Texturas visibles","Sin usar negro","Solo blanco y negro","Paleta pastel","Paleta neón","Alto contraste","Bajo contraste","Mucho espacio negativo","Primerísimo plano","Plano general","Personaje diminuto","Objeto gigante","Todo redondo","Todo puntiagudo","Movimiento congelado","Movimiento borroso","Dibujo en 5 minutos","Dibujo en 20 minutos","Con mano no dominante","Sin levantar el lápiz","Solo manchas","Solo patrones","Perspectiva imposible","Escala absurda","Repetición visual","Solo diagonales","Solo verticales","Solo horizontales","Con marco decorativo","Como portada de disco","Como póster viejo","Como sticker","Como logo","Como storyboard","Como mapa","Como juguete","Como escultura","Como foto antigua","Como sueño","Como pesadilla","Como anuncio","Como portada de libro"]
+};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function revolver(){
+ document.querySelectorAll('.card').forEach(c=>{c.classList.remove('shuffling');void c.offsetWidth;c.classList.add('shuffling')});
+ setTimeout(()=>{
+  personaje.textContent=pick(mazos.personaje);situacion.textContent=pick(mazos.situacion);lugar.textContent=pick(mazos.lugar);utileria.textContent=pick(mazos.utileria);reto.textContent=pick(mazos.reto);
+ },220)
+}
+shuffle.addEventListener('click',revolver);revolver();
+</script>
+</body>
+</html>
